@@ -1,75 +1,69 @@
-# React + TypeScript + Vite
+# 🏃 AAC Athletics: Club Management Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web app for the athletics section of **Associação Académica de Coimbra (AAC)**. It brings athletes, coaches and the club's board together in one place: training plans, competition calendar and entries, personal bests, and a community feed.
 
-Currently, two official plugins are available:
+> **Status:** early prototype, built as a personal project. It is not in production use by the club.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+| Area | What it does |
+|---|---|
+| **Accounts & roles** | Sign up and log in with a username. Four roles: Athlete, Coach, President and Admin, each with different permissions in the app. |
+| **Training** | Coaches publish training plans per event group (sprints/hurdles, middle/long distance, jumps, throws) with warm-up, main set, cool-down and an optional attached file. Athletes filter by their group. |
+| **Competitions** | Calendar of upcoming meets with date, time, venue, category and a link to the Portuguese Athletics Federation (FPA) page. |
+| **Entries** | Athletes request to enter a competition and choose their events. Coaches accept, reject or edit each request, or add an athlete directly. |
+| **Profile** | Photo, bio, event specialty, training group and a list of personal bests. Users can also change their password. |
+| **Community** | Club feed with text, photo and video posts, plus a searchable list of every member's profile. |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+- **Frontend:** React 19, TypeScript, Vite
+- **Styling:** Tailwind CSS, lucide-react icons
+- **Backend as a service:** Supabase (PostgreSQL database, authentication and file storage)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🗄️ Data Model (Supabase)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Table | Contents |
+|---|---|
+| `profiles` | Name, username, role, specialty, training group, avatar, bio |
+| `personal_bests` | Event and result for each athlete |
+| `competitions` | Meets in the club calendar |
+| `event_registrations` | Entry requests and their status (`PENDENTE`, `ACEITE`, `RECUSADO`) |
+| `training_plans` | Training sessions per group |
+| `community_posts` | Feed posts with optional media |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Uploaded files are stored in Supabase Storage buckets.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🚀 Getting Started
 
+### Prerequisites
+- Node.js 20+
+- A Supabase project with the tables above
+
+### Setup
+
+```bash
+git clone https://github.com/GabrielTeixeira21/APP_aacatletismo.git
+cd APP_aacatletismo
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Create a `.env` file in the project root:
 
 ```
+VITE_SUPABASE_URL=your-project-url
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## 🔭 Roadmap
+- Friend requests and following between members
+- Comments and likes on posts
+- Notifications when an entry is accepted or a new training plan is published
+- Assign roles on the server (Supabase RLS policies) instead of at sign-up
+- Split `App.tsx` into separate components and pages
